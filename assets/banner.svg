@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A1B6E"/>
+      <stop offset="0.45" stop-color="#3B3FD8"/>
+      <stop offset="0.8" stop-color="#1D8FE0"/>
+      <stop offset="1" stop-color="#12C8B4"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B0F1C" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#0B0F1C" stop-opacity="0.75"/>
+      <stop offset="0.6" stop-color="#0B0F1C" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#0B0F1C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.25" r="0.45">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip"><rect width="1280" height="400" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1280" height="400" fill="url(#sky)"/>
+    <rect width="1280" height="400" fill="url(#glow)"/>
+    <path d="M0 250 C 220 170, 430 330, 700 240 S 1100 170, 1280 230 L1280 400 L0 400Z" fill="#FFFFFF" fill-opacity="0.08"/>
+    <path d="M0 300 C 260 240, 520 360, 820 290 S 1150 250, 1280 285 L1280 400 L0 400Z" fill="#FFFFFF" fill-opacity="0.08"/>
+
+    <!-- logo mark -->
+    <g transform="translate(96 92) scale(0.52)">
+      <clipPath id="markclip"><rect width="256" height="256" rx="56"/></clipPath>
+      <linearGradient id="marksky" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7B5CFF"/><stop offset="0.55" stop-color="#2E8BFF"/><stop offset="1" stop-color="#14D6C4"/>
+      </linearGradient>
+      <linearGradient id="markbar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#0E1220" stop-opacity="0.92"/><stop offset="0.45" stop-color="#0E1220" stop-opacity="0.55"/><stop offset="1" stop-color="#0E1220" stop-opacity="0"/>
+      </linearGradient>
+      <g clip-path="url(#markclip)">
+        <rect width="256" height="256" fill="url(#marksky)"/>
+        <path d="M0 150 C 60 110, 120 190, 256 120 L256 256 L0 256Z" fill="#FFFFFF" fill-opacity="0.14"/>
+        <path d="M0 182 C 80 150, 150 215, 256 165 L256 256 L0 256Z" fill="#FFFFFF" fill-opacity="0.12"/>
+        <circle cx="186" cy="72" r="30" fill="#FFFFFF" fill-opacity="0.22"/>
+        <rect x="0" y="196" width="256" height="60" fill="url(#markbar)"/>
+      </g>
+      <rect width="256" height="256" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+      <g fill="#FFFFFF">
+        <rect x="62" y="212" width="26" height="26" rx="7"/>
+        <rect x="98" y="212" width="26" height="26" rx="7"/>
+        <rect x="134" y="212" width="26" height="26" rx="7"/>
+        <rect x="170" y="212" width="26" height="26" rx="7"/>
+      </g>
+    </g>
+
+    <text x="252" y="158" font-family="Segoe UI Variable Display, Segoe UI, Inter, Helvetica, Arial, sans-serif"
+          font-size="76" font-weight="700" fill="#FFFFFF">TaskbarClear</text>
+    <text x="254" y="206" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"
+          font-size="27" fill="#FFFFFF" fill-opacity="0.86">A transparent Windows 11 taskbar that knows when to step aside.</text>
+    <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">
+      <rect x="254" y="232" width="150" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16"/>
+      <text x="329" y="257" text-anchor="middle">&lt; 1 MB RAM</text>
+      <rect x="416" y="232" width="138" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16"/>
+      <text x="485" y="257" text-anchor="middle">per monitor</text>
+      <rect x="566" y="232" width="176" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16"/>
+      <text x="654" y="257" text-anchor="middle">adaptive text</text>
+      <rect x="754" y="232" width="112" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16"/>
+      <text x="810" y="257" text-anchor="middle">plain C</text>
+    </g>
+
+    <!-- taskbar fading from normal to clear -->
+    <rect x="0" y="348" width="1280" height="52" fill="url(#bar)"/>
+    <g fill="#FFFFFF">
+      <rect x="530" y="361" width="26" height="26" rx="6"/>
+      <rect x="568" y="361" width="26" height="26" rx="6" fill-opacity="0.9"/>
+      <rect x="606" y="361" width="26" height="26" rx="6" fill-opacity="0.9"/>
+      <rect x="644" y="361" width="26" height="26" rx="6" fill-opacity="0.85"/>
+      <rect x="682" y="361" width="26" height="26" rx="6" fill-opacity="0.85"/>
+      <rect x="720" y="361" width="26" height="26" rx="6" fill-opacity="0.8"/>
+    </g>
+    <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" fill="#FFFFFF" text-anchor="end">
+      <text x="1250" y="371" font-size="15">18:29</text>
+      <text x="1250" y="390" font-size="13" fill-opacity="0.85">16/12/2026</text>
+    </g>
+  </g>
+</svg>

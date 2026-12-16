@@ -1,0 +1,7 @@
+build*/
+dist*/
+out/
+obj/
+*.log
+*.pdb
+*.lib

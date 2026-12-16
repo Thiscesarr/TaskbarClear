@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A1B6E"/>
+      <stop offset="0.5" stop-color="#3B3FD8"/>
+      <stop offset="1" stop-color="#12C8B4"/>
+    </linearGradient>
+    <g id="waves">
+      <path d="M0 220 C 140 160, 300 290, 600 200 L600 338 L0 338Z" fill="#FFFFFF" fill-opacity="0.09"/>
+      <path d="M0 270 C 180 220, 380 320, 600 255 L600 338 L0 338Z" fill="#FFFFFF" fill-opacity="0.08"/>
+      <circle cx="470" cy="80" r="44" fill="#FFFFFF" fill-opacity="0.16"/>
+    </g>
+    <g id="icons">
+      <rect x="226" y="349" width="20" height="20" rx="5"/>
+      <rect x="256" y="349" width="20" height="20" rx="5"/>
+      <rect x="286" y="349" width="20" height="20" rx="5"/>
+      <rect x="316" y="349" width="20" height="20" rx="5"/>
+      <rect x="346" y="349" width="20" height="20" rx="5"/>
+    </g>
+    <clipPath id="screen"><rect width="600" height="380" rx="14"/></clipPath>
+  </defs>
+  <rect width="1280" height="500" rx="24" fill="#0F1222"/>
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+
+    <!-- left: nothing maximized -->
+    <g transform="translate(26 26)">
+      <g clip-path="url(#screen)">
+        <rect width="600" height="380" fill="url(#wall)"/>
+        <use href="#waves"/>
+        <rect x="70" y="70" width="230" height="150" rx="10" fill="#F4F6FB" fill-opacity="0.95"/>
+        <rect x="70" y="70" width="230" height="26" rx="10" fill="#DDE3F0"/>
+        <rect x="86" y="112" width="150" height="10" rx="5" fill="#B8C1D6"/>
+        <rect x="86" y="132" width="190" height="10" rx="5" fill="#CDD4E4"/>
+        <rect x="86" y="152" width="120" height="10" rx="5" fill="#CDD4E4"/>
+        <!-- clear taskbar: only white content -->
+        <g fill="#FFFFFF"><use href="#icons"/></g>
+        <text x="580" y="356" font-size="11" fill="#FFFFFF" text-anchor="end">18:29</text>
+        <text x="580" y="370" font-size="10" fill="#FFFFFF" fill-opacity="0.85" text-anchor="end">16/12/2026</text>
+      </g>
+      <text x="300" y="425" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">No maximized window</text>
+      <text x="300" y="455" font-size="16" fill="#9AA6C8" text-anchor="middle">taskbar is clear, text follows the wallpaper</text>
+    </g>
+
+    <!-- right: a maximized window -->
+    <g transform="translate(654 26)">
+      <g clip-path="url(#screen)">
+        <rect width="600" height="380" fill="url(#wall)"/>
+        <rect x="0" y="0" width="600" height="338" fill="#F4F6FB"/>
+        <rect x="0" y="0" width="600" height="30" fill="#DDE3F0"/>
+        <circle cx="574" cy="15" r="5" fill="#9AA6C8"/><circle cx="556" cy="15" r="5" fill="#9AA6C8"/><circle cx="538" cy="15" r="5" fill="#9AA6C8"/>
+        <rect x="30" y="60" width="260" height="14" rx="7" fill="#B8C1D6"/>
+        <rect x="30" y="90" width="520" height="10" rx="5" fill="#CDD4E4"/>
+        <rect x="30" y="112" width="480" height="10" rx="5" fill="#CDD4E4"/>
+        <rect x="30" y="134" width="500" height="10" rx="5" fill="#CDD4E4"/>
+        <rect x="30" y="170" width="250" height="130" rx="10" fill="#DDE3F0"/>
+        <rect x="300" y="170" width="250" height="130" rx="10" fill="#DDE3F0"/>
+        <!-- normal (opaque) taskbar -->
+        <rect x="0" y="338" width="600" height="42" fill="#EEF1F7"/>
+        <rect x="0" y="338" width="600" height="1" fill="#C9D0DF"/>
+        <g fill="#3A4566"><use href="#icons"/></g>
+        <text x="580" y="356" font-size="11" fill="#1C2233" text-anchor="end">18:29</text>
+        <text x="580" y="370" font-size="10" fill="#1C2233" text-anchor="end">16/12/2026</text>
+      </g>
+      <text x="300" y="425" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">A window is maximized</text>
+      <text x="300" y="455" font-size="16" fill="#9AA6C8" text-anchor="middle">the normal taskbar comes back, on that monitor only</text>
+    </g>
+  </g>
+</svg>

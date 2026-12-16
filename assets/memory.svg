@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380">
+  <rect width="1280" height="380" rx="24" fill="#0F1222"/>
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+    <text x="48" y="62" font-size="28" font-weight="700" fill="#FFFFFF">Memory used by TaskbarClear.exe</text>
+    <text x="48" y="94" font-size="17" fill="#9AA6C8">Measured on Windows 11 (build 26300) with tools/measure.ps1 — the scale ends at 1 MB</text>
+
+    <!-- scale: 0..1024 KB mapped to x 360..1200 (840 px) -->
+    <g font-size="14" fill="#6F7AA0" text-anchor="middle">
+      <line x1="360" y1="120" x2="360" y2="318" stroke="#2A3050"/>
+      <line x1="570" y1="120" x2="570" y2="318" stroke="#2A3050"/><text x="570" y="340">256 KB</text>
+      <line x1="780" y1="120" x2="780" y2="318" stroke="#2A3050"/><text x="780" y="340">512 KB</text>
+      <line x1="990" y1="120" x2="990" y2="318" stroke="#2A3050"/><text x="990" y="340">768 KB</text>
+      <line x1="1200" y1="120" x2="1200" y2="318" stroke="#FF6B8A" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="1200" y="340" fill="#FF6B8A" font-weight="600">1 MB</text>
+      <text x="360" y="340">0</text>
+    </g>
+
+    <g font-size="18" fill="#FFFFFF">
+      <text x="48" y="161">Task Manager "Memory"</text>
+      <text x="48" y="183" font-size="14" fill="#9AA6C8">private working set</text>
+      <rect x="360" y="146" width="69" height="34" rx="6" fill="#2E8BFF"/>
+      <text x="441" y="170" font-weight="700">84 KB</text>
+
+      <text x="48" y="225">Working set</text>
+      <text x="48" y="247" font-size="14" fill="#9AA6C8">incl. shared system DLLs</text>
+      <rect x="360" y="210" width="154" height="34" rx="6" fill="#14D6C4"/>
+      <text x="526" y="234" font-weight="700">188 KB</text>
+
+      <text x="48" y="289">Commit</text>
+      <text x="48" y="311" font-size="14" fill="#9AA6C8">private bytes reserved</text>
+      <rect x="360" y="274" width="492" height="34" rx="6" fill="#7B5CFF"/>
+      <text x="864" y="298" font-weight="700">600 KB</text>
+    </g>
+  </g>
+</svg>
