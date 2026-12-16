@@ -23,5 +23,5 @@ Compress-Archive -Path "$stage\*" -DestinationPath $zip
 Remove-Item $stage -Recurse -Force
 Get-ChildItem $outDir -File | Get-FileHash -Algorithm SHA256 |
     ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) } |
-    Set-Content "$outDir\SHA256SUMS.txt" -Encoding ascii
+    ForEach-Object -Begin { $lines = @() } -Process { $lines += $_ } -End { [IO.File]::WriteAllText("$outDir\SHA256SUMS.txt", ($lines -join "`n") + "`n") }   # LF: works with sha256sum -c
 Get-ChildItem $outDir | Select-Object Name, Length
