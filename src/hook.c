@@ -303,7 +303,7 @@ static void target_remove(InstanceHandle h)
 /* Apply wanted state to this UI thread's targets. COM calls happen outside the lock. */
 static void ui_apply(BOOL shutdown)
 {
-    struct { IUnknown *obj; BYTE kind; DOUBLE v; int theme; BOOL rel; } todo[MAX_TARGETS];
+    struct { IUnknown *obj; BYTE kind; DOUBLE v; int theme; BOOL rel, verify; } todo[MAX_TARGETS];
     InstanceHandle unresolved[MAX_TARGETS];
     int n = 0, nu = 0, i, j; DWORD tid = GetCurrentThreadId(); BOOL resolved = FALSE;
 
@@ -327,10 +327,14 @@ static void ui_apply(BOOL shutdown)
         Target *t = &g_t[i];
         BYTE want = shutdown ? 0 : t->want;
         if (t->tid != tid) { i++; continue; }
-        if (want != t->applied || shutdown) {
+        /* Forced states are also re-checked on the element itself: explorer sets the taskbar's
+         * RequestedTheme on its own (sign-in, theme or colour change, resume), and that would
+         * silently undo ours while t->applied still says it is in place. */
+        if (want != t->applied || shutdown || want) {
             todo[n].obj = t->obj; todo[n].kind = t->kind; todo[n].rel = shutdown;
             todo[n].v = want ? 0.0 : t->orig;
             todo[n].theme = want ? want : t->origTheme;
+            todo[n].verify = !shutdown && want == t->applied;
             n++;
             t->applied = want;
         }
@@ -339,8 +343,18 @@ static void ui_apply(BOOL shutdown)
     ReleaseSRWLockExclusive(&g_lock);
 
     for (i = 0; i < n; i++) {
-        if (todo[i].kind == KIND_RECT) ((UIElem *)todo[i].obj)->lpVtbl->put_Opacity((UIElem *)todo[i].obj, todo[i].v);
-        else ((FE2 *)todo[i].obj)->lpVtbl->put_RequestedTheme((FE2 *)todo[i].obj, todo[i].theme);
+        if (todo[i].kind == KIND_RECT) {
+            UIElem *e = (UIElem *)todo[i].obj; DOUBLE cur = -1.0;
+            if (todo[i].verify) { e->lpVtbl->get_Opacity(e, &cur); if (cur == todo[i].v) continue; }
+            e->lpVtbl->put_Opacity(e, todo[i].v);
+        } else {
+            FE2 *f = (FE2 *)todo[i].obj; int cur = -1;
+            if (todo[i].verify) { f->lpVtbl->get_RequestedTheme(f, &cur); if (cur == todo[i].theme) continue; }
+            f->lpVtbl->put_RequestedTheme(f, todo[i].theme);
+        }
+#if TBC_LOG
+        if (todo[i].verify) LOG("re-applied kind=%u: explorer had changed it", todo[i].kind);
+#endif
         if (todo[i].rel) IUnknown_Release(todo[i].obj);
     }
 #if TBC_LOG
@@ -569,7 +583,7 @@ static void theme_tick(void)
 #if TBC_LOG
         LOG("sample taskbar=%p luma=%d -> theme %u", t->tb, luma[k], t->lastTheme);
 #endif
-        if (t->want != t->applied) queue_post(post, &np, t->tid);
+        queue_post(post, &np, t->tid);            /* always: the UI thread re-checks the element */
     }
     ReleaseSRWLockExclusive(&g_lock);
     for (k = 0; k < np; k++) PostMessageW(post[k], WM_TBC_APPLY, 0, 0);
@@ -684,6 +698,12 @@ static LRESULT CALLBACK tray_proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
         return 0;
     }
     if (m == WM_TIMER && wp == TRAY_TIMER) { KillTimer(w, TRAY_TIMER); tray_update(NIM_ADD); return 0; }
+    /* explorer re-applies its own taskbar theme on these: re-assert ours shortly after */
+    if (m == WM_SETTINGCHANGE || m == WM_THEMECHANGED || m == WM_SYSCOLORCHANGE || m == WM_DWMCOLORIZATIONCOLORCHANGED ||
+        (m == WM_POWERBROADCAST && wp == PBT_APMRESUMEAUTOMATIC) || m == WM_DISPLAYCHANGE) {
+        if (g_watch) SetTimer(g_watch, THEME_TIMER, 600, NULL);
+        if (m == WM_DISPLAYCHANGE && g_watch) PostMessageW(g_watch, WM_TBC_REEVAL, 0, 0);
+    }
     if (m == g_msgTaskbarCreated && m) { tray_update(NIM_ADD); return 0; }
     return DefWindowProcW(w, m, wp, lp);
 }
